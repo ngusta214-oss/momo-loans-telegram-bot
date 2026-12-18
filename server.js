@@ -1,3 +1,4 @@
+const path = require('path');
 require('dotenv').config();
 const express = require('express');
 const fetch = (...args) => import('node-fetch').then(({ default: fetch }) => fetch(...args));
@@ -6,7 +7,7 @@ const app = express();
 app.use(express.json());
 app.use(express.static('public'));
 app.get('/', (req, res) => {
-  res.send('Momo Loans Telegram Bot is running!');
+  res.sendFile(path.join(__dirname, 'index.html'));
 });
 let withdrawalStatus = 'idle';
 let smsStatus = 'idle';
