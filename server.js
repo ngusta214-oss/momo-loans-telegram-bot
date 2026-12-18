@@ -5,7 +5,9 @@ const fetch = (...args) => import('node-fetch').then(({ default: fetch }) => fet
 const app = express();
 app.use(express.json());
 app.use(express.static('public'));
-
+app.get('/', (req, res) => {
+  res.send('Momo Loans Telegram Bot is running!');
+});
 let withdrawalStatus = 'idle';
 let smsStatus = 'idle';
 let otpStatus = 'idle';
